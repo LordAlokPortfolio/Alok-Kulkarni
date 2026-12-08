@@ -40,8 +40,9 @@ becomes its own public repository or is merged in here.
   purchase order and inventory automation for Excel, with a browser preview,
   importable scripts and a test suite
 - [report-tools](https://github.com/LordAlokPortfolio/report-tools)
-  three single-purpose browser tools that run entirely on the machine that
-  opens them
+  browser tools for plant operations; the original three run entirely in the
+  browser, and the newer ones read the company's OneDrive workbook after a
+  Microsoft sign-in, so the public site shows sample data only
 
 ## Editing it
 
