@@ -68,6 +68,18 @@
   .demo small{display:block;font-size:14px;color:var(--faint);margin-top:9px}
   .demo:hover span{filter:brightness(1.12)}
 
+  .more-note{font-size:15px;color:var(--muted);margin:46px 0 16px}
+  .more>summary{
+    display:inline-block;list-style:none;cursor:pointer;
+    background:var(--accent);color:#fff;font-size:16px;font-weight:600;
+    padding:11px 20px;border-radius:6px;
+  }
+  .more>summary::-webkit-details-marker{display:none}
+  .more>summary:hover{filter:brightness(1.12)}
+  .more>summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .more[open]>summary .show,.more:not([open])>summary .hide{display:none}
+  .more[open]>summary{margin-bottom:8px}
+
   .role{margin:0 0 30px}
   .role h3{font-size:18px;margin-bottom:3px}
   .role .meta{margin-bottom:9px}
@@ -136,6 +148,67 @@
   hand-write most of the code, and I would rather say so here than let "I wrote" suggest
   otherwise.
 </p>
+
+<h2>Selected work</h2>
+<p class="caption">Three tools from a larger toolkit of browser pages I built for plant operations.
+  All three read the company's Excel workbook after a Microsoft sign-in, so I describe them
+  here without linking them.</p>
+
+<div class="item">
+  <h3>Vendor and material analysis</h3>
+  <p class="hook">Nine views over the purchase order history and the stock ledger. Which
+    suppliers are getting slower, which ship less than was ordered, and which items will run
+    out before an order placed today could arrive.</p>
+  <p class="meta">HTML · JavaScript · Microsoft Graph, read-only · live Excel workbook</p>
+  <p>The speed view takes a supplier's current lead time from its last three closed orders,
+    not a multi-year average. An average hides a supplier who has slipped from ten days to
+    thirty-five. The same page compares quantity ordered against quantity received, flags items
+    now being ordered more often than their own history, and lists each supplier's items with
+    the soonest runout first.</p>
+  <p>Price is left out on purpose. Unit cost in the purchase history cannot be trusted, because
+    custom orders were entered with a placeholder of zero. I tried to filter that out, it kept
+    failing on real data, and I stopped trying. Every view uses dates and quantities only.</p>
+  <p class="note"><b>Not finished.</b> The bottleneck view needs a bill of materials sheet that
+    is still being built, so it does not work yet. Business-day maths knows the Ontario
+    statutory holidays but not the company's own shutdowns.</p>
+</div>
+
+<div class="item">
+  <h3>Weekly inventory report, on a phone</h3>
+  <p class="hook">The Thursday inventory review, readable on a phone: counts, receivings,
+    transfers, usage, and the items that need attention.</p>
+  <p class="meta">HTML · JavaScript · read-only Excel access</p>
+  <p>It reads the same workbook as the desktop reports and does the per-category maths in the
+    browser. It is a port of a Python report, and I compared the two outputs on the same data
+    to check they agree.</p>
+  <p>A red flag uses each item's own newest count, not the newest count in its category. An
+    item that was simply not counted that day would otherwise read as zero stock and raise a
+    false alarm. If the archive of old history is missing or slow, the page still loads and
+    shows a warning, rather than quietly falling back to demo numbers.</p>
+  <p>It only reads. Nothing is written back to the workbook.</p>
+</div>
+
+<div class="item">
+  <h3>Purchase order scanner</h3>
+  <p class="hook">Reads purchase order PDFs that arrive by email and checks them against what the ERP says was ordered.</p>
+  <p class="meta">HTML · JavaScript · pdf.js · Power Automate · Microsoft Graph · Excel</p>
+  <p>Power Automate saves each emailed PO into a folder. The page reads the PDF text in the
+    browser, pulls out the PO number, supplier, item codes and quantities, and logs one row per
+    line item. Then I paste the same PO from the ERP, and the page reports how well the two match.
+    The ERP is treated as the source of truth, so its values replace the parsed ones.</p>
+  <p>It writes only to its own workbook. Appends carry a version check, so two tabs open at once
+    cannot silently overwrite each other's rows.</p>
+  <p class="note"><b>Still being improved.</b> Parsing a PDF is a guess, which is why the ERP
+    check exists. I am working on how often the parse matches the ERP, and I have not yet
+    measured the rate.</p>
+</div>
+
+<p class="caption more-note">More below: the inventory database, the system the plant's
+  inventory runs on, operating procedures, the cutting stock optimizer, cycle count validation,
+  glass defects, CNC logging, the forecasting tool, smaller tools, phone experiments and side
+  projects.</p>
+<details class="more">
+<summary><span class="show">Show me more</span><span class="hide">Show less</span></summary>
 
 <h2>Try this first</h2>
 <p class="caption">The one thing here you can open and use in ten seconds. It is not the largest
@@ -570,6 +643,8 @@
     <b>Unfinished. Packaged for Android and never submitted. The odds analysis ended up as
     development tooling rather than shipping, and the game itself scores flat.</b></p>
 </div>
+
+</details>
 
 <h2>Experience</h2>
 
